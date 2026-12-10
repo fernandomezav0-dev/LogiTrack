@@ -1,0 +1,292 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --bg: #FFFFFF;
+  --bg-grouped: #F5F5F7;
+  --surface: #FFFFFF;
+  --surface-subtle: #F5F5F7;
+  --fill: rgba(120, 120, 128, 0.10);
+  --fill-hover: rgba(120, 120, 128, 0.16);
+  --ink: #1D1D1F;
+  --ink-secondary: #6E6E73;
+  --ink-tertiary: #86868B;
+  --sep: rgba(60, 60, 67, 0.12);
+  --accent: #0071E3;
+  --accent-hover: #0077ED;
+  --accent-tint: rgba(0, 113, 227, 0.10);
+  --green: #248A3D;
+  --green-bright: #34C759;
+  --green-tint: rgba(52, 199, 89, 0.13);
+  --orange: #C95B00;
+  --orange-bright: #FF9500;
+  --orange-tint: rgba(255, 149, 0, 0.13);
+  --red: #D70015;
+  --red-tint: rgba(255, 59, 48, 0.12);
+  --glass: rgba(255, 255, 255, 0.76);
+  --glass-elev: rgba(255, 255, 255, 0.88);
+  --scrim: rgba(0, 0, 0, 0.36);
+  --shadow-card: 0 2px 18px rgba(0, 0, 0, 0.045);
+  --shadow-float: 0 14px 38px rgba(0, 0, 0, 0.10);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  --bg: #000000;
+  --bg-grouped: #0B0B0D;
+  --surface: #1C1C1E;
+  --surface-subtle: #141416;
+  --fill: rgba(120, 120, 128, 0.24);
+  --fill-hover: rgba(120, 120, 128, 0.34);
+  --ink: #F5F5F7;
+  --ink-secondary: #98989D;
+  --ink-tertiary: #6E6E73;
+  --sep: rgba(84, 84, 88, 0.48);
+  --accent: #0A84FF;
+  --accent-hover: #409CFF;
+  --accent-tint: rgba(10, 132, 255, 0.18);
+  --green: #30D158;
+  --green-bright: #30D158;
+  --green-tint: rgba(48, 209, 88, 0.18);
+  --orange: #FF9F0A;
+  --orange-bright: #FF9F0A;
+  --orange-tint: rgba(255, 159, 10, 0.18);
+  --red: #FF453A;
+  --red-tint: rgba(255, 69, 58, 0.18);
+  --glass: rgba(28, 28, 30, 0.76);
+  --glass-elev: rgba(44, 44, 46, 0.88);
+  --scrim: rgba(0, 0, 0, 0.64);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.38);
+  --shadow-float: 0 18px 44px rgba(0, 0, 0, 0.62);
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+    caret-color: var(--accent);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  letter-spacing: -0.028em;
+  line-height: 1.07;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+.font-ui {
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+}
+
+.font-mono-data {
+  font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.apple-glass {
+  background-color: var(--glass);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+.apple-card {
+  background-color: var(--surface);
+  box-shadow: var(--shadow-card);
+  transition: transform 200ms var(--ease-out);
+}
+
+/* Apple Maps clean Leaflet chrome */
+.leaflet-container {
+  background-color: var(--surface-subtle) !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+}
+
+.leaflet-control-zoom {
+  border: 0 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  box-shadow: var(--shadow-float) !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: var(--glass-elev) !important;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--sep) !important;
+  width: 34px !important;
+  height: 34px !important;
+  line-height: 34px !important;
+  font-size: 16px !important;
+}
+
+.leaflet-control-zoom a:last-child {
+  border-bottom: 0 !important;
+}
+
+.leaflet-control-attribution {
+  background: var(--glass) !important;
+  color: var(--ink-secondary) !important;
+  font-size: 10px !important;
+  border-radius: 8px 0 0 0;
+}
+
+.leaflet-control-attribution a {
+  color: var(--ink) !important;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.35);
+  border-radius: 9999px;
+}
+
+/* Entrance & fluid micro-interactions */
+@keyframes lt-rise-lead {
+  from {
+    opacity: 1;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lt-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lt-pulse-dot {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.84);
+  }
+}
+
+.anim-hero-lead {
+  animation: lt-rise-lead 420ms var(--ease-out) both;
+}
+
+.anim-hero-support {
+  animation: lt-rise-lead 420ms var(--ease-out) 60ms both;
+}
+
+.anim-modal-in {
+  animation: lt-modal-in 200ms var(--ease-out) both;
+}
+
+.anim-live-dot {
+  animation: lt-pulse-dot 2.2s ease-in-out infinite;
+}
+
+.lt-btn-press {
+  transition: transform 130ms var(--ease-out), opacity 160ms ease;
+}
+
+.lt-btn-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lt-hover-lift {
+    transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+  }
+  .lt-hover-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-float);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-glass {
+    background-color: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .anim-hero-lead,
+  .anim-hero-support,
+  .anim-modal-in {
+    animation-duration: 140ms;
+    animation-delay: 0ms;
+    transform: none;
+  }
+  .anim-live-dot {
+    animation: none;
+  }
+  .lt-hover-lift:hover,
+  .lt-btn-press:active {
+    transform: none;
+  }
+}

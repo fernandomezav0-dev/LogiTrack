@@ -1,0 +1,5 @@
+# Synced automatically from ../../shared and ../../entregables via npm run sync-assets (predev/prebuild)
+public/tiles/
+public/vendor/
+public/brand/
+public/releases/
